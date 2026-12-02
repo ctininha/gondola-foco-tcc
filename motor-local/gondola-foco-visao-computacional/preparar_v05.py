@@ -16,6 +16,14 @@ class SegmentadorGondola:
         candidates=[]
         for p in pairs:
             if .12*h<p<.92*h and (not candidates or p-candidates[-1]>.10*h): candidates.append(p)
+        if len(candidates)!=n:
+            # Retry using all strong edge pairs, including the base rail.
+            candidates=[]
+            for i,a in enumerate(peaks):
+                for b in peaks[i+1:]:
+                    if b-a>.045*h: break
+                    if .018*h<=b-a and .12*h<b<.99*h and (not candidates or b-candidates[-1]>.10*h):
+                        candidates.append(b)
         if len(candidates)!=n: raise ValueError(f'{len(candidates)} limites candidatos para {n} prateleiras; use ajuste manual')
         top=[p for p in peaks if .07*h<p<candidates[0]-.12*h]
         if not top: raise ValueError('Limite superior incerto; use ajuste manual')
